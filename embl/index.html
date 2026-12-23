@@ -209,6 +209,8 @@
   .detail h3 { font-weight: 700; font-size: 1.4rem; letter-spacing: -.02em; margin: 6px 0 2px; line-height: 1.2; }
   .detail .where { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
   .detail .k { font: .68rem "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); display: block; margin-bottom: 6px; }
+  .detail .tlink { display: inline-block; margin-top: 14px; font: .74rem "JetBrains Mono", monospace; color: var(--accent); text-decoration: none; }
+  .detail .tlink:hover { text-decoration: underline; }
   .detail .note { font-family: "Instrument Serif", Georgia, serif; font-size: 1.3rem; line-height: 1.4; margin: 0; }
   .detail .navb { display: flex; justify-content: space-between; margin-top: 22px; }
   .detail .navb button { background: none; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font: .72rem "JetBrains Mono", monospace; padding: 5px 12px; cursor: pointer; }
@@ -308,7 +310,7 @@
       <div class="head reveal">
         <div class="kicker">01 · Research</div>
         <h2>Selected <em>research.</em></h2>
-        <p>Two questions drive me: can image-derived features become interpretable phenotypes that link genetic variation to changes in tissue, and which cell–cell interactions drive disease states rather than merely accompany them? Each project below brought me to the same boundary: results that are suggestive but not yet tested.</p>
+        <p>Two questions drive me. Can image-derived features become interpretable phenotypes that link genetic variation to changes in tissue, and which cell–cell interactions drive disease states rather than merely accompany them? Each project below brought me to the same boundary, results that are suggestive but not yet tested.</p>
       </div>
 
       <div class="story">
@@ -317,9 +319,10 @@
             <div class="count"><b>01 / 04</b><i>Simulated truth</i></div>
             <h3>Know the answer, <em>then test.</em></h3>
             <div class="inline-fig" data-fig="0"></div>
-            <p>Real single-cell data has no answer key, so we made one. Using <strong>Splatter</strong>, with parameters estimated from real 10x samples, we simulated datasets of 10k to 1M cells across 12 known populations. Then we ran <strong>170 end-to-end workflows</strong> across Seurat, SingleCellExperiment and Scanpy, covering normalization, feature selection, dimensionality reduction and clustering. We then validated the selected workflows on a <strong>real lung tumour/normal dataset</strong>, where no ground-truth labels exist.</p>
-            <p>One limit is already clear: <strong>internal clustering scores do not test whether true populations are recovered</strong>; a ground-truth comparison is planned before submission.</p>
-            <div class="metrics"><span>cluster purity</span><span>silhouette</span><span>RMSD</span><span>runtime</span><span>annotation</span><span>trajectory · Monocle3</span></div>
+            <p>Real single-cell data has no answer key, so the project made one, with <strong>Splatter</strong> simulations of 10k to 1M cells across 12 known populations, using parameters estimated from real 10x samples. We ran <strong>170 end-to-end workflows</strong> across Seurat, Bioconductor and Scanpy, covering normalization, feature selection, dimensionality reduction and clustering. We then tested whether the top-ranked workflows held up on real data from <strong>33 lung tumour and normal-lung samples</strong>.</p>
+            <p>The metrics were <strong>internal cluster-quality scores that never used the simulation labels</strong>, so I proposed label-based scoring, which is being added before submission.</p>
+            <p><strong>My role.</strong> I co-led the SingleCellExperiment arm, selected and implemented the evaluation metrics in R, annotated the tumour cell populations, extended the comparison to cell-type annotation tools and Monocle3 trajectory inference, and drafted the Introduction and integrated the three teams' sections.</p>
+            <div class="metrics"><span>neighbour purity</span><span>silhouette</span><span>RMSD</span><span>stability</span><span>runtime</span><span>annotation</span><span>trajectory · Monocle3</span></div>
             <div class="paper">
               <div class="venue">Manuscript in preparation · co-first author</div>
               <div class="t">Robustness Benchmarking of scRNA-seq Pipelines for Tumor Microenvironment Profiling</div>
@@ -331,13 +334,13 @@
             <div class="count"><b>02 / 04</b><i>Real tumours</i></div>
             <h3>When the labels <em>run out.</em></h3>
             <div class="inline-fig" data-fig="1"></div>
-            <p>We profiled <strong>17 neuroblastoma samples</strong>, resolving 16 clusters across nine cell types, including six distinct tumour subpopulations and a rare plasma cell population.</p>
-            <p>Without ground truth, independent lines of evidence have to agree. We used ligand–receptor modelling (13 core pathways) to map tumour–immune crosstalk, and inferCNV to tie transcriptional states to chromosomal changes such as MYCN-associated 2p gains. Trajectory analysis pointed to convergent developmental programs rather than a single lineage.</p>
-            <p>Linking predicted ligand–receptor interactions to tumour signalling pathways left me with the question I want to answer next: <strong>which of these interactions are functionally important?</strong></p>
-            <p><strong>My role:</strong> differential-expression checks of prioritized interactions, main figures, co-writing.</p>
+            <p>The study profiled <strong>17 bone-marrow samples</strong> from patients and healthy controls, resolving 16 clusters across nine cell types, including six distinct tumour subpopulations and a rare plasma cell population.</p>
+            <p>Without ground truth, independent lines of evidence have to agree. Collaborators used ligand–receptor modelling with CellChat (13 core pathways) to map tumour–immune crosstalk, inferCNV to tie transcriptional states to chromosomal changes such as MYCN-associated 2p gains, and trajectory inference, which pointed to convergent developmental programs rather than a single lineage.</p>
+            <p>Linking predicted ligand–receptor interactions to tumour signalling pathways left me with the question I want to answer next, <strong>which of these interactions are functionally important.</strong></p>
+            <p><strong>My role.</strong> I tested whether each prioritized ligand–receptor pair was differentially expressed in its predicted sending and receiving cells, produced the main figures and co-wrote the manuscript.</p>
             <div class="paper">
-              <div class="venue">Under review · BMC Biology · second author</div>
-              <div class="t">Integrated Single-Cell Profiling Highlights Developmental Origins, Intercellular Signaling, and Genomic Programs in Neuroblastoma</div>
+              <div class="venue">Under review · Molecular Genetics and Genomics · second author</div>
+              <div class="t">Schwannian Differentiation in Neuroblastoma: A Single-Cell Perspective on Convergent Developmental Trajectories, Candidate Signaling Interactions, and State-Associated Genomic Alterations</div>
               <p class="d">Tumour subpopulations, cell–cell signalling and copy-number programs in neuroblastoma.</p>
             </div>
           </article>
@@ -346,8 +349,8 @@
             <div class="count"><b>03 / 04</b><i>Interpretability</i></div>
             <h3>Accurate on slices, <em>until you split by patient.</em></h3>
             <div class="inline-fig" data-fig="2"></div>
-            <p>For our undergraduate thesis we designed a <strong>dual-branch 2D CNN</strong>, with small- and large-kernel stacks, to classify Alzheimer's disease, MCI and healthy controls from T1-weighted MRI (ADNI, 505 subjects, 1:23.7 class imbalance). It reached 77.0% accuracy on MRI slices. After graduating, as a research assistant, I re-evaluated it with a participant-level split, so that slices from the same person could no longer appear in both training and test sets, and <strong>accuracy fell to 64.1%</strong>. That taught me how easily performance can mislead without careful validation.</p>
-            <p>It also made me ask whether explanations highlight meaningful anatomy. Standard tools didn't work with the dual-branch architecture, so we built <strong>EfficientMCIAnalyzer</strong>, which generates LIME heatmaps and splits predictions into four misclassification sub-classes to check whether the model relies on clinically relevant regions or on imaging artifacts.</p>
+            <p>For our undergraduate thesis we designed a <strong>dual-branch 2D CNN</strong>, with small- and large-kernel stacks, to classify Alzheimer's disease, MCI and healthy controls from T1-weighted MRI (ADNI, 505 subjects, 1:23.7 class imbalance). It reached 77.0% balanced accuracy with slice-level splitting. After graduating, I found that slices from the same participants appeared in both training and test sets, re-evaluated the model subject-wise and saw <strong>balanced accuracy fall to 64.1%</strong> with the same seed. We reported both, and only subject-wise models went forward. That taught me how easily performance can mislead without careful validation.</p>
+            <p>It also made me ask whether explanations highlight meaningful anatomy. Standard tools didn't work with the dual-branch architecture, so I built <strong>EfficientMCIAnalyzer</strong>, which generates LIME heatmaps and splits predictions into four misclassification sub-classes to check whether the model relies on clinically relevant regions or on imaging artifacts.</p>
             <div class="paper">
               <div class="venue">Undergraduate thesis · ITIDA-funded</div>
               <div class="t">An Interpretable 2D Dual-CNN Framework for Alzheimer's Disease Detection from Structural MRI Slices</div>
@@ -357,11 +360,11 @@
 
           <article class="step" data-i="3" style="--c:var(--k4)">
             <div class="count"><b>04 / 04</b><i>Causal inference</i></div>
-            <h3>From association <em>to cause.</em></h3>
+            <h3>Testing association <em>against cause.</em></h3>
             <div class="inline-fig" data-fig="3"></div>
-            <p>Before an imaging phenotype can be tested against genetic variation, it has to be defined. In <strong>DiagNexus</strong>, we benchmarked the model against VGG-16 transfer learning and used LIME and SHAP to localise discriminative regions. Under the same participant-level split, VGG-16 fell from 94% accuracy on slices to <strong>67.5%</strong>. We then linked those regional volumes to ADNI genetic variants with LASSO regression and two-stage least-squares <strong>Mendelian randomization</strong>.</p>
+            <p>Before an imaging phenotype can be tested against genetic variation, it has to be defined. In <strong>DiagNexus</strong>, with co-authors, I expanded the cohort to 824 subjects and compared the dual-branch model with VGG-16 transfer learning. Under subject-wise evaluation with the same seed, VGG-16 fell from 94% to <strong>67.5%</strong> balanced accuracy. I generated the LIME attributions and tested regions with FDR-corrected Wilcoxon tests, and a teammate trained VGG-16 and computed SHAP. The <strong>left hippocampus survived FDR correction</strong> and the right did not. Co-authors then ran <strong>Mendelian randomization</strong> on these regional phenotypes, using two-stage least squares with LASSO-selected instruments, and found no evidence of a causal effect for the cerebellar vermis regions that both explanation methods agreed on.</p>
             <div class="paper">
-              <div class="venue">Analysis complete · manuscript in preparation · co-first author</div>
+              <div class="venue">Analyses complete · manuscript in preparation for Brain Informatics · co-first author</div>
               <div class="t">DiagNexus: An Interpretable CNN-Based CAD System for Early Alzheimer's Diagnosis and Genetic Risk Analysis</div>
               <p class="d">Extends the thesis model from prediction towards genetic risk.</p>
             </div>
@@ -387,7 +390,7 @@
       <div class="head reveal">
         <div class="kicker">02 · Trajectory</div>
         <h2>How I <em>got here.</em></h2>
-        <p>Pseudotime, roughly: the main path and the side branches that shaped it. Click a point for details.</p>
+        <p>Pseudotime, roughly. The main path and the side branches that shaped it. Click a point for details.</p>
       </div>
       <div class="traj-grid reveal">
         <div>
@@ -409,7 +412,7 @@
       <div class="head reveal">
         <div class="kicker">03 · Toolkit</div>
         <h2>What I <em>work with.</em></h2>
-        <p>As a dot plot, naturally: tools × projects.</p>
+        <p>Tools by project, as a dot plot, naturally.</p>
       </div>
       <div class="reveal">
         <div class="dotplot"><table class="dp" id="dp"></table>
@@ -420,7 +423,8 @@
           </div>
         </div>
         <div class="also"><span class="k">agentic AI</span><span id="learning"></span></div>
-        <div class="also"><span class="k">also</span><span>C++ · MATLAB · SQL · Bash · pytest</span><span class="sep">/</span><span>wet lab: cell culture, PCR &amp; qRT-PCR, cloning, Western blot, ELISA, fluorescence microscopy</span></div>
+        <div class="also"><span class="k">also</span><span>C++ · MATLAB · SQL · Bash · pytest</span><span class="sep">/</span><span>wet lab (cell culture, PCR &amp; qRT-PCR, cloning, Western blot, ELISA, fluorescence microscopy)</span></div>
+        <div class="also"><span class="k">statistics</span><span>Wilcoxon tests · FDR correction · LASSO · data-leakage auditing</span></div>
       </div>
     </div>
   </section>
@@ -435,17 +439,17 @@
       </div>
       <div class="pubs reveal">
         <div class="pub">
-          <div class="st"><b>Under review</b>BMC Biology<br>Second author</div>
-          <div><p class="t">Integrated Single-Cell Profiling Highlights Developmental Origins, Intercellular Signaling, and Genomic Programs in Neuroblastoma</p>
+          <div class="st"><b>Under review</b>Molecular Genetics and Genomics<br>Second author</div>
+          <div><p class="t">Schwannian Differentiation in Neuroblastoma: A Single-Cell Perspective on Convergent Developmental Trajectories, Candidate Signaling Interactions, and State-Associated Genomic Alterations</p>
           <p class="a">Ragab, S. B., <strong>Elbehairy, S. S.</strong> &amp; Badr, E.</p></div>
         </div>
         <div class="pub">
           <div class="st"><b>In preparation</b>Submission Jan 2027</div>
           <div><p class="t">Robustness Benchmarking of scRNA-seq Pipelines for Tumor Microenvironment Profiling</p>
-          <p class="a"><strong>Elbehairy, S. S.*</strong>, Ragab, S. B.*, Afifi, A. M., Mohamed, A., Adel, E., Abbas, R., &amp; Badr, E.</p></div>
+          <p class="a">Ragab, S. B.*, <strong>Elbehairy, S. S.*</strong>, Afifi, A., Mohamed, A., Adel, E., Abbas, R., &amp; Badr, E.</p></div>
         </div>
         <div class="pub">
-          <div class="st"><b>Analysis complete</b>Manuscript in preparation</div>
+          <div class="st"><b>Analyses complete</b>In preparation for Brain Informatics</div>
           <div><p class="t">DiagNexus: An Interpretable CNN-Based CAD System for Early Alzheimer's Diagnosis and Genetic Risk Analysis</p>
           <p class="a"><strong>Elbehairy, S. S.*</strong>, Eldreeny, A. F.*, Ashmawy, T. Kh.*, ElSheik, Z., &amp; Badr, E.</p></div>
         </div>
@@ -454,9 +458,9 @@
       <div class="code reveal">
         <h3>Code <em>&amp; other projects.</em></h3>
         <a class="repo" href="https://github.com/Suhaila-Samir-El-behairy/MoChAP-Modification-of-ChIP-Analysis-Pipeline">
-          <span class="rn">MoChAP</span><span class="rd">Deep learning for ChIP-seq peak calling and motif discovery · Top-3 course project; poster at Computational Biology Day 2024</span><span class="ra">↗</span></a>
+          <span class="rn">MoChAP</span><span class="rd">Deep learning for ChIP-seq peak calling and motif discovery · Among the top three in its course · poster at Computational Biology Day 2024</span><span class="ra">↗</span></a>
         <a class="repo" href="https://github.com/Suhaila-Samir-El-behairy/MRI-Alzheimers-CNN">
-          <span class="rn">MRI-Alzheimers-CNN</span><span class="rd">CNN classification of Alzheimer's disease from structural MRI · Top-3 course project; poster at Computational Biology Day 2025</span><span class="ra">↗</span></a>
+          <span class="rn">MRI-Alzheimers-CNN</span><span class="rd">CNN classification of Alzheimer's disease from structural MRI · Among the top three in its course · poster at Computational Biology Day 2025</span><span class="ra">↗</span></a>
         <a class="repo" href="https://github.com/Suhaila-Samir-El-behairy/Mapping-the-Single-Cell-RNA-Seq-Trajectory-Landscape-Crosstalk-in-Liver-Cancer">
           <span class="rn">Liver cancer scRNA-seq</span><span class="rd">Mapping the single-cell trajectory landscape and cell–cell crosstalk in liver cancer</span><span class="ra">↗</span></a>
         <a class="repo" href="https://github.com/Suhaila-Samir-El-behairy/Motif-Discovery-Beyond-Substrings-MoDisST">
@@ -500,34 +504,41 @@ const EMAIL = "s-suhaila.ali@zewailcity.edu.eg";
 const TRAJECTORY = [
   { id: "zc", kind: "main", x: 50, y: 150, when: "2021", label: "Zewail City",
     title: "B.Sc. Biomedical Sciences begins", where: "Zewail City · Computational Biology & Genomics",
-    note: "DRAFT: Coursework in genomics, systems biology and biostatistics showed me how much biology is hidden in high-dimensional data." },
+    note: "" },
   { id: "ura", kind: "main", x: 200, y: 150, when: "2023", label: "Undergrad RA",
     title: "Undergraduate research assistant", where: "BCBU, Zewail City · with Dr. Eman Badr",
-    note: "DRAFT: Joining a computational lab is where I learned to turn messy biological data into questions I could actually answer." },
+    note: "" },
   { id: "ta", kind: "side", from: 262, x: 322, y: 52, when: "2023–25", label: "Teaching assistant",
-    title: "Junior teaching assistant", where: "Zewail City · bioinformatics & programming labs, cell biology labs",
-    note: "DRAFT: Teaching sequence alignment and R to others made the gaps in my own understanding impossible to ignore." },
-  { id: "nma", kind: "side", from: 262, x: 322, y: 250, when: "2024", label: "Neuromatch Academy",
-    title: "Deep Learning intern", where: "Neuromatch Academy",
-    note: "DRAFT: Learning PyTorch from the internals up, and co-building an NLP tool to cluster and review biological literature." },
+    title: "Junior teaching assistant", where: "Zewail City · five undergraduate courses · also taught programming and machine learning to school students",
+    note: "" },
+  { id: "nma", kind: "side", from: 230, x: 262, y: 250, when: "Jul 2024", label: "Neuromatch Academy",
+    title: "Deep Learning Summer School", where: "Neuromatch Academy (remote) · three-week curriculum · co-developed an NLP tool for automated neuroscience literature review",
+    note: "" },
+  { id: "isn", kind: "side", from: 300, x: 392, y: 250, when: "Sep 2024", label: "Ibn Sina NeuroTech",
+    title: "Ibn Sina NeuroTech Summer School", where: "American University in Cairo · 1 of 30 selected from 300+ · EEG acquisition (SSVEP BCI paradigm), preprocessing and temporal/spectral analysis",
+    link: "https://arabsinneuro.org/school/isn/summer-2024/",
+    note: "" },
   { id: "bsc", kind: "main", x: 350, y: 150, when: "2025", label: "B.Sc.",
-    title: "B.Sc., Magna Cum Laude", where: "cGPA 3.76 · Provost's Honor Roll · ITAC-funded thesis (1 of 189 nationwide) · Computational Biology Day posters 2024 & 2025",
-    note: "My thesis taught me how easily performance can mislead without careful validation." },
+    title: "B.Sc., Magna Cum Laude", where: "cGPA 3.76/4.00 · Provost's Honor Roll · Merit Scholarship (60% tuition) · ITAC-funded thesis (1 of 189 nationwide) · Computational Biology Day posters 2024 & 2025",
+    note: "My thesis model later taught me, once I re-evaluated it subject-wise, how easily performance can mislead without careful validation." },
   { id: "nust", kind: "side", from: 412, x: 472, y: 52, when: "Jul–Aug 2025", label: "NUST internship",
-    title: "Research intern", where: "BIOMISA Lab, SINES, NUST, Islamabad · with Dr. Muhammad Usman Akram",
-    note: "DRAFT: Working on a multimodal neuro-diagnostic system showed me how much depends on how modalities are integrated." },
+    title: "Research intern", where: "BIOMISA Lab, SINES, NUST, Islamabad · 5 weeks · with Dr. Muhammad Usman Akram",
+    noteLabel: "What I did",
+    note: "I was the only computational biologist on a team of computer scientists, data scientists, and electrical and computer engineers working with a neurosurgeon. I contributed to the design of a multimodal system (imaging, genetics, clinical text) and proposed building in explainable AI." },
   { id: "pra", kind: "main", x: 500, y: 150, when: "2025 →", label: "Post-bac RA",
     title: "Post-baccalaureate research assistant", where: "BCBU, Zewail City · with Dr. Eman Badr",
     note: "Benchmarking 170 single-cell RNA-seq workflows showed me that internal clustering scores do not test whether true cell populations are recovered." },
   { id: "cha", kind: "side", from: 562, x: 612, y: 250, when: "Nov–Dec 2025", label: "Charité course",
-    title: "Next Generation Models for Cardiovascular Disease", where: "Charité Berlin, Amsterdam UMC & Magdi Yacoub Heart Foundation",
-    note: "DRAFT: Choosing a model is a scientific and ethical decision, not only a performance one." },
+    title: "Next Gen Models in Cardiovascular Disease", where: "Charité, Amsterdam UMC & Imperial College · 3 ECTS",
+    link: "https://research.vu.nl/en/courses/next-generation-cardiovascular-disease-models-2/",
+    note: "" },
   { id: "rev", kind: "main", x: 640, y: 150, when: "2026 →", label: "Peer reviewer",
-    title: "Invited peer reviewer", where: "Computational Biology and Chemistry (Elsevier)",
-    note: "DRAFT: Reviewing others' work sharpened what I look for in my own: sound study design and reproducible analysis." },
-  { id: "nti", kind: "side", from: 702, x: 742, y: 250, when: "2026 →", label: "NTI diploma",
-    title: "Agentic AI Developer Diploma", where: "National Telecommunication Institute (NTI) · in progress",
-    note: "DRAFT: Engineering training in LLM-based tools; a useful skill alongside my research, not its focus." },
+    title: "Invited peer reviewer", where: "Computational Biology and Chemistry (Elsevier) · invited on 6 manuscripts · 4 reviews completed",
+    note: "" },
+  { id: "nti", kind: "side", from: 702, x: 742, y: 250, when: "Apr–Jul 2026", label: "NTI diploma",
+    title: "Agentic AI Developer Diploma", where: "National Telecommunication Institute (NTI) · selected as 1 of 25 from about 400 applicants · the only biomedical sciences graduate in the intake",
+    link: "https://www.nti.sci.eg/dey/courses4m.php?catID=306",
+    note: "" },
   { id: "phd", kind: "future", x: 780, y: 150, when: "next", label: "PhD",
     title: "PhD", where: "Imaging genetics · cell–cell communication · working with experimental scientists",
     note: "Build analyses robust enough to turn suggestive computational results into hypotheses that can be tested, and deepen my understanding of molecular biology and genetics." }
@@ -547,8 +558,8 @@ const PROJECTS = [
 ];
 const TOOLS = {
   "Languages": { "Python": [3, 1, 3, 3], "R": [3, 3, 0, 2], "Git / GitHub": [2, 2, 2, 2] },
-  "Single-cell": { "Seurat": [3, 3, 0, 0], "Bioconductor (SingleCellExperiment)": [2, 0, 0, 0], "Scanpy": [2, 0, 0, 0], "Splatter": [3, 0, 0, 0], "Monocle3": [2, 0, 0, 0], "CellChat": [0, 3, 0, 0], "inferCNV": [0, 3, 0, 0] },
-  "ML & interpretability": { "PyTorch / TensorFlow": [0, 0, 3, 3], "scikit-learn": [0, 0, 2, 2], "LIME": [0, 0, 3, 3], "SHAP": [0, 0, 0, 1] }
+  "Single-cell": { "Seurat": [3, 3, 0, 0], "Bioconductor (SingleCellExperiment)": [2, 0, 0, 0], "Scanpy": [2, 0, 0, 0], "Splatter": [1, 0, 0, 0], "Monocle3": [2, 0, 0, 0], "CellChat": [0, 1, 0, 0] },
+  "ML & interpretability": { "PyTorch / TensorFlow": [0, 0, 3, 3], "scikit-learn": [0, 0, 2, 2], "LIME": [0, 0, 3, 3] }
 };
 const LEARNING = ["LangGraph", "LangChain"];
 
@@ -706,8 +717,9 @@ const FIGS = (() => {
     svg.querySelectorAll(".node").forEach(g => g.classList.toggle("sel", g.dataset.id === id));
     detail.style.setProperty("--col", col);
     detail.innerHTML = `<div class="when">${esc(d.when)}${d.kind === "side" ? " · side branch" : ""}</div><h3>${esc(d.title)}</h3><div class="where">${esc(d.where)}</div>
-      ${(draft && !SHOW_DRAFTS) ? "" : `<span class="k">${d.kind === "future" ? "What I want to work on" : "What it taught me"}${draft ? " · draft" : ""}</span>
+      ${(!d.note || (draft && !SHOW_DRAFTS)) ? "" : `<span class="k">${d.noteLabel || (d.kind === "future" ? "What I want to work on" : "What it taught me")}${draft ? " · draft" : ""}</span>
       <p class="note">${draft ? `<span class="draft">${esc(d.note.slice(6).trim())}</span>` : esc(d.note)}</p>`}
+      ${d.link ? `<a class="tlink" href="${esc(d.link)}">Course page ↗</a>` : ""}
       <div class="navb"><button data-go="${order[(i + order.length - 1) % order.length]}">← earlier</button><button data-go="${order[(i + 1) % order.length]}">later →</button></div>`;
   };
   detail.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) show(b.dataset.go); });
